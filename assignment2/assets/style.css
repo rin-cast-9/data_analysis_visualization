@@ -1,0 +1,531 @@
+/* =========================================================
+   Design tokens
+   ========================================================= */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --border: #e5e9f2;
+  --border-strong: #d5dbe7;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-soft: #94a3b8;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.25);
+  --drag-bar: 16px;
+
+  /* Re-theme Dash 4 core components (dropdowns, slider) */
+  --Dash-Fill-Interactive-Strong: var(--accent);
+  --Dash-Fill-Interactive-Weak: var(--accent-soft);
+  --Dash-Stroke-Strong: var(--border-strong);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(1200px 400px at 10% -10%, rgba(37, 99, 235, 0.08), transparent 60%),
+    radial-gradient(900px 300px at 95% -5%, rgba(139, 92, 246, 0.07), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px 24px 16px;
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 14px;
+}
+
+.dashboard-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.dashboard-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.header-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Shared pill shape: identical font size / padding / line-height => same height */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pill-accent {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pill-hint {
+  color: var(--text-muted);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-icon {
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* =========================================================
+   KPI strip
+   ========================================================= */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.kpi-card {
+  --kpi-color: var(--accent);
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px 10px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--kpi-color);
+}
+
+.kpi-card::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--kpi-color);
+  opacity: 0.07;
+}
+
+.kpi-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.kpi-year { --kpi-color: #2563eb; }
+.kpi-pop  { --kpi-color: #8b5cf6; }
+.kpi-life { --kpi-color: #10b981; }
+.kpi-gdp  { --kpi-color: #f59e0b; }
+
+.kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  margin-top: 2px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  min-height: 1.2em; /* reserve space before the callback fills it */
+}
+
+.kpi-caption {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   Global year bar
+   ========================================================= */
+.year-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 20px 4px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.year-bar-text {
+  flex: 0 0 auto;
+  min-width: 170px;
+  padding-bottom: 6px;
+}
+
+.year-bar-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.year-bar-caption {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+.year-bar-slider {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* =========================================================
+   Draggable grid (dash_draggable / react-grid-layout)
+   ========================================================= */
+.dashboard-grid {
+  min-height: 200px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s ease;
+}
+
+/* While dragging / resizing on the 12-column layout, reveal the snap grid */
+.grid-wide .dashboard-grid:has(.react-draggable-dragging),
+.grid-wide .dashboard-grid:has(.resizing) {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.14) 1px, transparent 1px);
+  background-size:
+    calc((100% + var(--grid-gap, 14px)) / 12) var(--grid-row-step, 36px);
+  background-color: rgba(37, 99, 235, 0.02);
+}
+
+.react-grid-item {
+  z-index: 1;
+}
+
+/* Lift the active card so its open dropdown menu is drawn above neighbours */
+.react-grid-item:hover,
+.react-grid-item:focus-within,
+.react-grid-item.react-draggable-dragging,
+.react-grid-item.resizing {
+  z-index: 30;
+}
+
+/* Snap target preview shown while dragging / resizing */
+.react-grid-item.react-grid-placeholder {
+  background: rgba(37, 99, 235, 0.1);
+  border: 2px dashed rgba(37, 99, 235, 0.55);
+  opacity: 1;
+  border-radius: var(--radius);
+  box-shadow: none;
+  z-index: 2;
+}
+
+.item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  /* visible so dropdown menus can open past the card edge */
+  overflow: visible !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* keep react-grid-layout's snap animation when a card is dropped / resized */
+.react-grid-item.cssTransforms.item {
+  transition:
+    transform 200ms ease,
+    width 200ms ease,
+    height 200ms ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.react-grid-item.item.react-draggable-dragging,
+.react-grid-item.item.resizing {
+  transition: none;
+}
+
+.item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.item:active,
+.react-draggable-dragging.item {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Drag bar injected by dash_draggable */
+.item-top {
+  position: relative;
+  height: var(--drag-bar);
+  flex: 0 0 var(--drag-bar);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: transparent;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.item-top::before {
+  content: "";
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.item-top:hover {
+  background-color: #f8fafc;
+}
+
+.item-top:hover::before {
+  width: 48px;
+  background: var(--accent);
+}
+
+.item-top:active {
+  cursor: grabbing;
+  background-color: #eef2ff;
+}
+
+.item-top .item-top-content,
+.item-top:hover .item-top-content,
+.item-top:active .item-top-content {
+  display: none;
+}
+
+.item-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: calc(100% - var(--drag-bar));
+  overflow: visible;
+}
+
+/* Resize handle */
+.react-grid-item > .react-resizable-handle {
+  width: 18px;
+  height: 18px;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+.react-grid-item:hover > .react-resizable-handle {
+  opacity: 0.9;
+}
+
+/* =========================================================
+   Cards
+   ========================================================= */
+.dashboard-card {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 10px;
+}
+
+.card-drag-handle {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Local controls: a single, non-wrapping row that shrinks with the card,
+   so the controls can never spill out over the chart or other cards. */
+.controls-row {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-bottom: 6px;
+  min-width: 0;
+}
+
+.control-group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.control-group.wide {
+  flex: 2 1 0;
+}
+
+.control-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dash 4 dropdown: keep the trigger on one line and let the value truncate
+   instead of growing past the card. */
+.dashboard-card .dash-dropdown {
+  font-size: 0.85rem;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.dashboard-card .dash-dropdown-trigger.dash-dropdown-grid-container {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0 10px;
+}
+
+.dashboard-card .dash-dropdown-trigger.dash-dropdown-grid-container:has(> :nth-child(3)) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.dashboard-card .dash-dropdown-trigger.dash-dropdown-grid-container:has(> :nth-child(4)) {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+
+.dashboard-card .dash-dropdown-value {
+  min-width: 0;
+}
+
+/* Dropdown menu: solid, high-contrast surface (it renders inside the card) */
+.dash-dropdown-content {
+  background: #ffffff;
+  color: var(--text);
+  opacity: 1;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.35), 0 4px 10px rgba(15, 23, 42, 0.08);
+  max-height: min(320px, var(--radix-popover-content-available-height, 320px));
+}
+
+.dash-dropdown-content .dash-dropdown-option,
+.dash-dropdown-content .dash-options-list-option,
+.dash-dropdown-content label {
+  color: var(--text);
+  opacity: 1;
+}
+
+.dash-dropdown-content .dash-dropdown-option:hover {
+  background: #eff6ff;
+}
+
+.dash-dropdown-content .dash-dropdown-search-container {
+  background: #ffffff;
+}
+
+/* Plotly hover tooltips: never semi-transparent */
+.js-plotly-plot .hoverlayer .hovertext,
+.js-plotly-plot .hoverlayer .legend {
+  opacity: 1 !important;
+}
+
+/* Chart fills whatever is left in the card */
+.chart-fill {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* =========================================================
+   Responsive tweaks
+   ========================================================= */
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-page {
+    padding: 16px 14px 28px;
+  }
+
+  .dashboard-title {
+    font-size: 1.4rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .year-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+}
